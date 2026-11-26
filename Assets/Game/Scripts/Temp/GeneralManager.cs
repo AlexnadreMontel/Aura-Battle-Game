@@ -9,7 +9,7 @@ public class GeneralManager : BaseManager
 
     private static GeneralManager _instance;
     
-    public EventManager eventManager;
+    public ManBattle BattleManager;
     
     
     private void Awake()
@@ -23,7 +23,7 @@ public class GeneralManager : BaseManager
         {
             if (_instance == null)
             {
-                Debug.LogError("EventManager not found");
+                Debug.LogError("BattleManager not found");
             }
             return _instance;
         }

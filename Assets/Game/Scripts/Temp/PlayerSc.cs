@@ -3,10 +3,20 @@ using System.Collections.Generic;
 
 public class PlayerSc : MonoBehaviour
 {
-    private int playerAura;
+    //private int playerAura;
     [SerializeField] private string playerName;
     List<Card> cardHand , cardDeck;
 
+    public PlayerSc(string aaa)
+    {
+        playerName = aaa;
+    }
+
+    public string GetPlayerName()
+    {   
+        return playerName;
+    }
+    
     public void Init()
     {
         cardHand = new List<Card>();
@@ -27,14 +37,13 @@ public class PlayerSc : MonoBehaviour
         return playerName;
     }
     
-    public void AddAura(int  nbToAdd)
-    {
-        playerAura = +nbToAdd;
-    }
-    public void RemoveAura(int   nbToRemove)
-    {
-        playerAura=-nbToRemove;
-    }
-    
+    // public void AddAura(int  nbToAdd)
+    // {
+    //     playerAura = +nbToAdd;
+    // }
+    // public void RemoveAura(int   nbToRemove)
+    // {
+    //     playerAura=-nbToRemove;
+    // }
     
 }
