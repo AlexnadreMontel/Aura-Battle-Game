@@ -127,21 +127,23 @@ public class ManEvent : MonoBehaviour
     // Appelée par BattleFlow à chaque nouvel état.
     void OnStateChanged(BattleState state)
     {
-        Debug.Log($"Tour {flow.CurrentTurn} | {flow.Players[flow.CurrentPlayer].GetPlayerName()} | {state}");
+        Debug.Log($"Tour {flow.currentTurn} | {flow.players[flow.currentPlayerIndex].GetPlayerName()} | {state}");
     }
 
     // Pour tester sans interface : clic droit sur le composant, en mode Play.
 
     //[ContextMenu("Jouer un pouvoir")]
-    public void TestPlayPower()
+    public void TestPlayPower(string effectDescription)
     {
+        Debug.Log("TestPlayPower : " + effectDescription);
         if (flow.PlayPower()) Debug.Log("Pouvoir joué");
         else Debug.LogWarning("Pouvoir refusé");
     }
 
     //[ContextMenu("Jouer le move")]
-    public void TestPlayMove()
+    public void TestPlayMove(string effectDescription)
     {
+        Debug.Log("TestPlayMove : " + effectDescription);
         if (!flow.PlayMove()) Debug.LogWarning("Move refusé");
     }
 }

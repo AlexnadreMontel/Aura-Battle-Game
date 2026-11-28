@@ -4,13 +4,12 @@ using System.Collections.Generic;
 
 public class GeneralManager : BaseManager
 {
-
     List<BaseManager> AllManagers;
 
     private static GeneralManager _instance;
     
     public ManBattle BattleManager;
-    
+    public ManEvent EventManager;
     
     private void Awake()
     {
@@ -28,6 +27,5 @@ public class GeneralManager : BaseManager
             return _instance;
         }
     }
-
     
 }
