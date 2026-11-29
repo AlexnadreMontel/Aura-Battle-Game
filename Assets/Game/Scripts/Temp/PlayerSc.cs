@@ -3,17 +3,11 @@ using System.Collections.Generic;
 
 public class PlayerSc : MonoBehaviour
 {
-    private int playerAura;
     [SerializeField] private string playerName;
     [SerializeField] private ScriptablePlayer stats;
-    [SerializeField] List<Card> cardHand, cardDeck;
-    [SerializeField] PlayerUI playerUI;
     
-    // public PlayerSc(string name = "No Name")
-    // {
-    //     playerName = name;
-    // }
-
+    public PlayerUI playerUI;
+    
     public ScriptablePlayer GetPlayerStats()
     {
         return stats;
@@ -26,51 +20,22 @@ public class PlayerSc : MonoBehaviour
     
     public void Init()
     {
-        
         playerUI = GetComponent<PlayerUI>();
         playerUI?.Init();
         
-        cardDeck = new();
-        cardHand = new List<Card>();
-        
-        foreach (var card in stats.getCardDeck())
-        {
-            Card copy = Instantiate(card);   // nouvelle instance en mémoire
-            cardDeck.Add(copy);          // sinon Unity ajoute "(Clone)"
-        }
-
-        foreach (var card in cardDeck)
-            card.SetPrefabInstance(Instantiate(card.GetPrefab(), playerUI.GetDeckTransform()));
-        
-        Debug.Log(("deckHave ") + cardDeck.Count);
     }
     
-    public void DrawCard(int nbToDraw)
+    public void ViewDraw(List<Card> cardToDraw)
     {
-        for (int i = 0; i < nbToDraw; i++)
+        foreach (var v in cardToDraw)
         {
-            cardHand.Add(cardDeck[0]);
-            cardDeck.RemoveAt(0);
+            v.GetPrefab().transform.SetParent(playerUI.GetHandTransform());
         }
     }
 
-    public void DrawFromDeck(int nbToDraw = 1)
+    public void SpawnCard(Card cardToDraw)
     {
-        for (int i = nbToDraw; i > 0; i--)
-        {
-            Card cardToDraw = cardDeck[^1];
-            cardHand.Add(cardToDraw);
-            cardDeck.Remove(cardToDraw);
-            cardToDraw.GetPrefab().transform.SetParent(playerUI.GetHandTransform());
-        }
+        cardToDraw.SetPrefabInstance(Instantiate(cardToDraw.GetPrefab(),playerUI.GetDeckTransform()));
     }
     
-    public void AddAura(int  nbToAdd)
-    {
-        playerAura = +nbToAdd;
-    }
-    public void RemoveAura(int   nbToRemove)
-    {
-        playerAura=-nbToRemove;
-    }
 }

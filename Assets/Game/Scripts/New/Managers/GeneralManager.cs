@@ -5,12 +5,12 @@ using System.Collections.Generic;
 public class GeneralManager : BaseManager
 {
     List<BaseManager> AllManagers;
-
     private static GeneralManager _instance;
     
     public ManBattle BattleManager;
     public ManEvent EventManager;
-    
+    public ManCards cardManager;
+     
     private void Awake()
     {
         _instance = this;

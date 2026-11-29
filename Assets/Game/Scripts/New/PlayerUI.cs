@@ -9,6 +9,7 @@ public class PlayerUI : MonoBehaviour
     public void Init()
     {
         myPlayer = GetComponent<PlayerSc>();
+        
     }
 
     public Transform GetDeckTransform()

@@ -39,6 +39,8 @@ public class BattleFlow
     public List<ScriptablePlayer> playersStats { get; } = new List<ScriptablePlayer>();
     public List<AuraColor> audience { get; } = new List<AuraColor>();
 
+    
+    
     int powersLeft;  // nombre de pouvoirs encore jouables ce tour
 
     // Prévient l'affichage à chaque entrée dans un nouvel état.
@@ -57,6 +59,9 @@ public class BattleFlow
         {
             playersStats.Add(players[i].GetPlayerStats());
         }
+        
+        GeneralManager.Instance.cardManager.Init(players);
+        
         //ajoutons l'audience
         for (int i = 0; i < audienceSize; i++)
             audience.Add((AuraColor)rng.Next(3));   // 0, 1 ou 2 : une couleur au hasard
@@ -114,9 +119,9 @@ public class BattleFlow
             case BattleState.Draw:
                 powersLeft = 1; // 1 pouvoir maximum par tour
                 
-                currentPlayer.DrawFromDeck();
-                Enter(BattleState.WaitForAction);
+                currentPlayer.ViewDraw(GeneralManager.Instance.cardManager.DrawFromDeck(currentPlayer.name));
                 
+                Enter(BattleState.WaitForAction);
                 break;
 
             case BattleState.WaitForAction:
