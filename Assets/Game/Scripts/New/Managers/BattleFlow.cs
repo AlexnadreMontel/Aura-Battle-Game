@@ -12,6 +12,7 @@ public enum BattleState
 {
     Setup,          // Préparation : ordre de passage, public tiré au hasard
     PrepareChoregraphy, //Préparation de la choregraphie
+    SettingGame,
     Draw,           // Pioche (automatique)
     WaitForAction,  // Attente : le joueur actif joue un pouvoir (facultatif) puis un move
     ResolvePower,        // Résolution des effets (automatique)
@@ -35,11 +36,9 @@ public class BattleFlow
     public int currentTurn { get; private set; }     // commence à un
     public int currentPlayerIndex { get; private set; }   // index dans Players
     public List<PlayerSc> players { get; } = new List<PlayerSc>();
-    public PlayerSc currentPlayer { get;  private set;} = new PlayerSc() ; 
+    public PlayerSc currentPlayer { get;  private set;} = new PlayerSc();
     public List<ScriptablePlayer> playersStats { get; } = new List<ScriptablePlayer>();
     public List<AuraColor> audience { get; } = new List<AuraColor>();
-
-    
     
     int powersLeft;  // nombre de pouvoirs encore jouables ce tour
 
@@ -50,9 +49,10 @@ public class BattleFlow
     {
         //préparons le nombre de tours
         this.turnCount = turnCount;
-
-        GeneralManager.Instance.BattleManager.Init();
         players = GeneralManager.Instance.BattleManager.Players;
+        GeneralManager.Instance.pointManager.Init(players);
+        
+        GeneralManager.Instance.BattleManager.Init();
         
         //ajoutons les joueurs
         for (int i = 0; i < playerCount; i++)
@@ -93,7 +93,19 @@ public class BattleFlow
         Enter(BattleState.ResolveMove);   // jouer le move met fin a le tour
         return true;
     }
-
+    
+    public bool ValidChoregraphy()
+    {
+        foreach (var v in players)
+        {
+            if(!v.readyToPlay)
+                return false ;
+        }
+       
+        Enter(BattleState.Draw);   // jouer le move met fin a le tour
+        return true;
+    }
+    
     // --- Le moteur : ce qui se passe en entrant dans chaque état ---
 
     void Enter(BattleState next)
@@ -106,15 +118,21 @@ public class BattleFlow
             case BattleState.Setup:
                 ShufflePlayerOrder(); // Qui joue en premier ? 
                 currentTurn = 1;
-                
                 currentPlayerIndex = 0;
                 currentPlayer =  players[currentPlayerIndex];
                 
-                Enter(BattleState.Draw);
+                Enter(BattleState.WaitForAction);
                 break;
             
-                // case BattleState.PrepareChoregraphy:
-                //     break;
+                case BattleState.PrepareChoregraphy:
+                
+                foreach (var v in players)
+                {
+                    v.SetPregame();
+                }
+                Enter(BattleState.WaitForAction);
+
+                break;
             
             case BattleState.Draw:
                 powersLeft = 1; // 1 pouvoir maximum par tour
@@ -125,9 +143,9 @@ public class BattleFlow
                 break;
 
             case BattleState.WaitForAction:
-                break;                                // on s'arrête ici et on attend une action
+            break;  // on s'arrête ici et on attend une action
 
-            //to do
+            //to do 
             case BattleState.ResolvePower:
                 powersLeft--;
                 Enter(BattleState.WaitForAction);
@@ -137,35 +155,36 @@ public class BattleFlow
                 // ajoute les points du move
                 //révèle le public 
                 
-                //passe au joueur ou au tour suivant 
-                if (currentPlayerIndex + 1 < players.Count) // au joueur suivant
+            //passe au joueur ou au tour suivant 
+            if (currentPlayerIndex + 1 < players.Count) // au joueur suivant
+            {
+                players[currentPlayerIndex].gameObject.SetActive(false);
+                
+                currentPlayerIndex++;  
+                currentPlayer =  players[currentPlayerIndex];
+                players[currentPlayerIndex].gameObject.SetActive(true);
+                
+                Enter(BattleState.Draw);
+            }
+            else // tour suivant
+            {
+                currentTurn++;                    
+                
+                players[currentPlayerIndex].gameObject.SetActive(false);
+                
+                currentPlayerIndex = 0;        // tout le monde a joué
+                currentPlayer =  players[currentPlayerIndex];
+                players[currentPlayerIndex].gameObject.SetActive(true);
+                
+                if (currentTurn > turnCount)// dernier tour
                 {
-                    players[currentPlayerIndex].gameObject.SetActive(false);
-                    
-                    currentPlayerIndex++;  
-                    currentPlayer =  players[currentPlayerIndex];
-                    players[currentPlayerIndex].gameObject.SetActive(true);
-                    
-                    Enter(BattleState.Draw);
-                }
-                else // tour suivant
-                {
-                    currentTurn++;                    
-                    players[currentPlayerIndex].gameObject.SetActive(false);
-                    
-                    currentPlayerIndex = 0;        // tout le monde a joué
-                    currentPlayer =  players[currentPlayerIndex];
-                    players[currentPlayerIndex].gameObject.SetActive(true);
-                    
-                    if (currentTurn > turnCount)// dernier tour
-                    {
-                        Enter(BattleState.Count);
-                        break;
-                    }
-                    
-                    Enter(BattleState.Draw);
+                    Enter(BattleState.Count);
+                    break;
                 }
                 
+                Enter(BattleState.Draw);
+            }
+            
                 break;
             //to do
             case BattleState.Reveal:
@@ -173,6 +192,8 @@ public class BattleFlow
             //to do
             case BattleState.Count:
                 Enter(BattleState.End);               // plus tard : égalité = un tour en plus
+                GeneralManager.Instance.pointManager.VerifyPlayerPoints();
+                
                 break;
             //to do
             case BattleState.End:
@@ -188,6 +209,11 @@ public class BattleFlow
             (players[0], players[1]) = (players[1], players[0]);
         
         players[0].gameObject.SetActive(true);
+    }
+   
+    public PlayerSc GetCurrentPlayer()
+    {
+        return currentPlayer;
     }
     
 }

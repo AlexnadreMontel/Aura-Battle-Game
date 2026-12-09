@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MoveCard
   CardName: RedCard
   effectDescription: Gros Pipi
-  prefab: {fileID: 6792483481553397272, guid: 4fc8c3fe969e4cc47a6f8ccc37bbcbf9, type: 3}
+  prefab: {fileID: 1930115201100997258, guid: 408c7eb7c904f084ca746da49310fd30, type: 3}

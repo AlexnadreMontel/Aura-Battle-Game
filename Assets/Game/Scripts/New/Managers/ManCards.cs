@@ -1,5 +1,6 @@
 using UnityEngine;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 public class ManCards : MonoBehaviour
 {
@@ -17,7 +18,6 @@ public class ManCards : MonoBehaviour
 
     public void Init(List<PlayerSc> players)
     {
-        
         foreach (var _player in  players)
         {
             PlayerCards _playercard = new PlayerCards();
@@ -51,5 +51,22 @@ public class ManCards : MonoBehaviour
         }
         
         return _toReturn;
+    }
+
+    public void SetChoregraphy(string _player ,List<Card> _cards)
+    {
+        
+        allPlayerCards[_player].choregraphy = _cards;
+        
+        
+            Debug.Log(_player + "'s Deck contain " + allPlayerCards[_player].deck.Count );
+        foreach (var v in allPlayerCards[_player].choregraphy)
+        {
+            allPlayerCards[_player].deck.Remove(v);
+            Debug.Log(_player + "'s choregraphy contain " + v.ToString() );
+            Debug.Log(_player + "'s change  " + allPlayerCards[_player].deck.Count );
+            
+        }
+
     }
 }

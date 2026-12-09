@@ -14,4 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::MoveCard
   CardName: BlueCard
   effectDescription: Gros caca
-  prefab: {fileID: 6792483481553397272, guid: b7f53e713f26c124f9805c9d2c212eb4, type: 3}
+  prefab: {fileID: 1930115201100997258, guid: ab583a22767fda6418708e4ca211567a, type: 3}

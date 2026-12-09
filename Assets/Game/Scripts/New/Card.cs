@@ -4,7 +4,7 @@ public abstract class Card : ScriptableObject
 {   
     public string CardName;
     public string effectDescription;
-    [SerializeField] private GameObject prefab;
+    [SerializeField] private DraggableItem prefab;
     
     public virtual void Use()
     {
@@ -16,19 +16,26 @@ public abstract class Card : ScriptableObject
        
     }
 
-    public GameObject GetPrefab()
+    public DraggableItem GetPrefab()
     {
         return prefab;
     }
 
-   public void SetPrefabInstance(GameObject instance)
+   public void SetPrefabInstance(DraggableItem instance)
    {
        prefab = instance;
+       instance.myCard = this;
    }
+   
     public string GetCardName()
     {
         return CardName;
     }
+
+    public void Draw() => prefab.SetOnHand();
+
+    
+    
 }
 
 

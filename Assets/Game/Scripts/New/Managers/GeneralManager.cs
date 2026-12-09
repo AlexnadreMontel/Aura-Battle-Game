@@ -10,7 +10,10 @@ public class GeneralManager : BaseManager
     public ManBattle BattleManager;
     public ManEvent EventManager;
     public ManCards cardManager;
-     
+    public ManPoint pointManager;
+    public BattleFlow gameFlow;  
+    
+    
     private void Awake()
     {
         _instance = this;
@@ -26,6 +29,11 @@ public class GeneralManager : BaseManager
             }
             return _instance;
         }
+    }
+
+    public BattleFlow GetFlow()
+    {
+        return gameFlow;
     }
     
 }

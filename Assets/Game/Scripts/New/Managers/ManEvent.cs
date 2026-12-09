@@ -114,9 +114,14 @@ public class ManEvent : MonoBehaviour
 
     void Start()
     {
+        
         flow = new BattleFlow(playerNb, turnNb, publiqueNb);
+        
+        GeneralManager.Instance.gameFlow = flow;
+        
         flow.StateChanged += OnStateChanged;
         flow.Start();
+        
     }
 
     void OnDestroy()
@@ -140,6 +145,12 @@ public class ManEvent : MonoBehaviour
         else Debug.LogWarning("Pouvoir refusé");
     }
 
+    public void StartGame()
+    {
+        if (flow.ValidChoregraphy()) Debug.Log("début de la partie ");
+        else Debug.LogWarning("Quelqu'un n'est pas prêt");
+    }
+    
     //[ContextMenu("Jouer le move")]
     public void TestPlayMove(string effectDescription)
     {
